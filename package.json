@@ -1,0 +1,25 @@
+{
+  "name": "ai-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "migrate": "npm run migrate -w server",
+    "admin:grant": "npm run admin:grant -w server --",
+    "test": "npm test -w server",
+    "build": "npm run build -w client",
+    "start": "npm start -w server"
+  },
+  "dependencies": {
+    "mysql2": "^3.24.6"
+  }
+}

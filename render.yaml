@@ -1,0 +1,135 @@
+# One-click deploy on Render: New + > Blueprint > pick this repo.
+# Creates the web app (API + React) and a PostgreSQL database, wired together.
+services:
+  - type: web
+    name: ai-scanner
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-scanner-db
+          property: connectionString
+      # Your public URL, e.g. https://ai-scanner.onrender.com (set after the first deploy).
+      - key: APP_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: DISCORD_ROLE_ID
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        generateValue: true
+      - key: METAAPI_TOKEN
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: DISCORD_PUBLIC_KEY
+        sync: false
+      - key: METAAPI_REGION
+        value: new-york
+      - key: TRADE_APPROVAL_MINUTES
+        value: "5"
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: REVIEWS_AUTO_PUBLISH
+        value: "false"
+      - key: SCAN_WEBHOOK_URL
+        sync: false
+      - key: REQUIRE_EMAIL_CODE_FOR_SOCIAL
+        value: "true"
+      - key: MAX_DEVICE_SWITCHES_PER_30_DAYS
+        value: "2"
+      # Set to "true" ONLY to try the flow without Stripe. Anyone could then subscribe for free.
+      - key: ALLOW_MOCK_BILLING
+        value: "false"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: PRICE_QUARTERLY_KES
+        sync: false
+      - key: PRICE_YEARLY_KES
+        sync: false
+      - key: PRICE_QUARTERLY_USD
+        sync: false
+      - key: PRICE_YEARLY_USD
+        sync: false
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_SHORTCODE
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_CALLBACK_TOKEN
+        sync: false
+      - key: MPESA_PARTY_B
+        sync: false
+      - key: NOWPAYMENTS_API_KEY
+        sync: false
+      - key: NOWPAYMENTS_IPN_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_QUARTERLY
+        sync: false
+      - key: STRIPE_PRICE_YEARLY
+        sync: false
+      - key: MPESA_ENV
+        value: sandbox
+      - key: MPESA_TRANSACTION_TYPE
+        value: CustomerPayBillOnline
+      - key: NOWPAYMENTS_SANDBOX
+        value: "false"
+      - key: CRYPTO_CURRENCIES
+        value: usdttrc20,btc,eth
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: FACEBOOK_APP_ID
+        sync: false
+      - key: FACEBOOK_APP_SECRET
+        sync: false
+      - key: APPLE_CLIENT_ID
+        sync: false
+      - key: APPLE_TEAM_ID
+        sync: false
+      - key: APPLE_KEY_ID
+        sync: false
+      - key: APPLE_PRIVATE_KEY
+        sync: false
+
+databases:
+  - name: ai-scanner-db
+    plan: free
+    databaseName: ai_scanner
+    user: scanner
